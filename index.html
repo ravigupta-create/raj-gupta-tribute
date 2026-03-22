@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajiv L. Gupta — Eight Dollars and a Dream</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8D48B;
+            --navy: #1B2A4A;
+            --navy-deep: #0F1A2E;
+            --cream: #FAF6EE;
+            --text: #2C2C2C;
+            --text-light: #6B6B6B;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            background: rgba(27, 42, 74, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        nav a {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #fff; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 50%, #2A3F6A 100%);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(201, 168, 76, 0.05) 0%, transparent 40%);
+            animation: shimmer 20s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-5%, -3%); }
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+        .hero-monogram {
+            width: 120px;
+            height: 120px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        .hero h1 span { color: var(--gold); }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            font-weight: 300;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        .hero-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--gold-light);
+            border-top: 1px solid rgba(201, 168, 76, 0.3);
+            padding-top: 1.5rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        .scroll-indicator div {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            margin: 0 auto;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--navy);
+            margin-bottom: 2rem;
+        }
+
+        /* ===== JOURNEY ===== */
+        .journey-intro {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-light);
+            max-width: 750px;
+            margin-bottom: 3rem;
+        }
+        .journey-intro strong { color: var(--text); }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .stat {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .stat:hover { transform: translateY(-4px); }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--navy);
+            font-weight: 700;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline-section {
+            background: var(--navy-deep);
+            color: #fff;
+            padding: 6rem 2rem;
+            max-width: 100%;
+        }
+        .timeline-section .section-label { color: var(--gold-light); }
+        .timeline-section .section-title { color: #fff; }
+        .timeline-inner { max-width: 900px; margin: 0 auto; }
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.2));
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 70px;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: fadeInLeft 0.6s forwards;
+        }
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(7) { animation-delay: 0.7s; }
+        .timeline-item:nth-child(8) { animation-delay: 0.8s; }
+        @keyframes fadeInLeft {
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 16px;
+            top: 4px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--navy-deep);
+        }
+        .timeline-item.highlight .timeline-dot {
+            width: 22px;
+            height: 22px;
+            left: 14px;
+            box-shadow: 0 0 12px rgba(201, 168, 76, 0.5);
+        }
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+
+        /* ===== EDUCATION ===== */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .edu-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--gold);
+            transition: transform 0.3s;
+        }
+        .edu-card:hover { transform: translateY(-4px); }
+        .edu-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .edu-degree {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        .edu-school {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+        }
+        .edu-year {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* ===== BOARDS ===== */
+        .boards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .board-chip {
+            background: #fff;
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            font-weight: 500;
+            color: var(--navy);
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        .board-chip:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+        .board-chip .role {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== AWARDS ===== */
+        .awards-section {
+            background: linear-gradient(135deg, #FBF7ED 0%, #F5EDD6 100%);
+            padding: 6rem 2rem;
+            max-width: 100%;
+        }
+        .awards-inner { max-width: 1100px; margin: 0 auto; }
+        .awards-list {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .award {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        }
+        .award-icon {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+        .award-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--navy);
+            margin-bottom: 0.3rem;
+        }
+        .award-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* ===== PHILANTHROPY ===== */
+        .philanthropy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .phil-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            position: relative;
+            overflow: hidden;
+        }
+        .phil-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        }
+        .phil-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        .phil-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ===== BOOK ===== */
+        .book-section {
+            background: var(--navy);
+            color: #fff;
+            padding: 6rem 2rem;
+            max-width: 100%;
+        }
+        .book-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .book-cover {
+            width: 260px;
+            height: 380px;
+            background: linear-gradient(145deg, #2A1810 0%, #4A2820 40%, #3A1E15 100%);
+            border-radius: 4px 16px 16px 4px;
+            box-shadow: -6px 6px 20px rgba(0,0,0,0.4), inset -2px 0 4px rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(90deg, rgba(0,0,0,0.3), transparent);
+            border-radius: 4px 0 0 4px;
+        }
+        .book-cover-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        .book-cover-subtitle {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .book-cover-author {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+        .book-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .book-text p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== FAMILY ===== */
+        .family-section {
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+        .family-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-style: italic;
+            color: var(--navy);
+            max-width: 700px;
+            margin: 2rem auto;
+            line-height: 1.6;
+        }
+        .family-details {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .family-detail {
+            text-align: center;
+        }
+        .family-detail .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+        .family-detail .label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--navy-deep);
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 3rem 2rem;
+            font-size: 0.85rem;
+        }
+        footer .gold { color: var(--gold); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            nav { gap: 1rem; padding: 0.8rem 1rem; flex-wrap: wrap; }
+            nav a { font-size: 0.7rem; letter-spacing: 1px; }
+            section { padding: 4rem 1.5rem; }
+            .book-inner { flex-direction: column; gap: 2rem; }
+            .book-cover { width: 200px; height: 290px; }
+            .timeline::before { left: 16px; }
+            .timeline-item { padding-left: 50px; }
+            .timeline-dot { left: 8px; }
+            .timeline-item.highlight .timeline-dot { left: 6px; }
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#journey">Journey</a>
+    <a href="#career">Career</a>
+    <a href="#education">Education</a>
+    <a href="#boards">Boards</a>
+    <a href="#awards">Awards</a>
+    <a href="#philanthropy">Giving</a>
+    <a href="#book">Book</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+    <div class="hero-content">
+        <div class="hero-monogram">RG</div>
+        <h1>Rajiv L. <span>Gupta</span></h1>
+        <p class="hero-subtitle">
+            Chairman &amp; CEO, Rohm &amp; Haas Company<br>
+            Corporate Director &bull; Philanthropist &bull; Author
+        </p>
+        <p class="hero-quote">
+            "From $8 in his pocket to leading a $6 billion global enterprise &mdash; the American Dream, realized."
+        </p>
+    </div>
+    <div class="scroll-indicator"><div></div></div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+    <p class="section-label fade-in">The Beginning</p>
+    <h2 class="section-title fade-in">Eight Dollars and a Dream</h2>
+    <p class="journey-intro fade-in">
+        In the spring of <strong>1968</strong>, a 22-year-old from <strong>Muzzafarnagar, Uttar Pradesh</strong> arrived
+        in the United States with just <strong>$8 in his pocket</strong> and an extraordinary determination to build
+        something meaningful. Armed with a degree from <strong>IIT Bombay</strong> and an unwavering belief
+        in the power of hard work, <strong>Raj Gupta</strong> would go on to become one of the most accomplished
+        Indian-American business leaders in history &mdash; leading a Fortune 500 company, serving on
+        more than 15 public company boards, and giving back through the <strong>Ujala Foundation</strong>
+        to light the way for others.
+    </p>
+    <div class="stats-row fade-in">
+        <div class="stat">
+            <div class="stat-number">39</div>
+            <div class="stat-label">Years at<br>Rohm &amp; Haas</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Public Company<br>Board Seats</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">$18B</div>
+            <div class="stat-label">Landmark Dow<br>Acquisition</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">25+</div>
+            <div class="stat-label">Countries<br>Operated In</div>
+        </div>
+    </div>
+</section>
+
+<!-- CAREER TIMELINE -->
+<div class="timeline-section" id="career">
+    <div class="timeline-inner">
+        <p class="section-label fade-in">Career</p>
+        <h2 class="section-title fade-in">A Legacy Built Over Decades</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1967</div>
+                <div class="timeline-title">B.Tech from IIT Bombay</div>
+                <div class="timeline-desc">Graduated with honors in Mechanical Engineering from one of India's most prestigious institutions.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1968</div>
+                <div class="timeline-title">Arrived in America</div>
+                <div class="timeline-desc">Came to the U.S. with $8, enrolled at Cornell University for his M.S. in Operations Research.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1969 &ndash; 1971</div>
+                <div class="timeline-title">Scott Paper Company</div>
+                <div class="timeline-desc">Scientific analysis manager; simultaneously earned his MBA in Finance from Drexel University.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1971</div>
+                <div class="timeline-title">Joined Rohm &amp; Haas</div>
+                <div class="timeline-desc">Began a remarkable 39-year journey, starting as Manager and Treasurer.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1981 &ndash; 1993</div>
+                <div class="timeline-title">Global Leadership</div>
+                <div class="timeline-desc">Led operations across London, Paris, and the Pacific Region, building deep international expertise.</div>
+            </div>
+            <div class="timeline-item highlight">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1999</div>
+                <div class="timeline-title">Chairman &amp; CEO</div>
+                <div class="timeline-desc">Appointed Chairman and CEO of Rohm &amp; Haas, a $6 billion specialty materials company operating in 25+ countries.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2003</div>
+                <div class="timeline-title">Fortune's Most Admired</div>
+                <div class="timeline-desc">Under his leadership, Rohm &amp; Haas ranked #2 on Fortune's "Most Admired Companies" list with near-perfect management scores.</div>
+            </div>
+            <div class="timeline-item highlight">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2008</div>
+                <div class="timeline-title">The Deal of the Century</div>
+                <div class="timeline-desc">Orchestrated the landmark $18 billion acquisition by Dow Chemical &mdash; called "the deal of the century" by industry press.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- EDUCATION -->
+<section id="education">
+    <p class="section-label fade-in">Education</p>
+    <h2 class="section-title fade-in">Three World-Class Degrees</h2>
+    <div class="edu-grid fade-in">
+        <div class="edu-card">
+            <div class="edu-icon">&#127979;</div>
+            <div class="edu-degree">B.Tech (Honors)</div>
+            <div class="edu-school">IIT Bombay</div>
+            <div class="edu-year">Mechanical Engineering &bull; 1967</div>
+        </div>
+        <div class="edu-card">
+            <div class="edu-icon">&#127891;</div>
+            <div class="edu-degree">M.S.</div>
+            <div class="edu-school">Cornell University</div>
+            <div class="edu-year">Operations Research &bull; 1969</div>
+        </div>
+        <div class="edu-card">
+            <div class="edu-icon">&#128200;</div>
+            <div class="edu-degree">MBA in Finance</div>
+            <div class="edu-school">Drexel University</div>
+            <div class="edu-year">1971</div>
+        </div>
+    </div>
+</section>
+
+<!-- BOARDS -->
+<section id="boards">
+    <p class="section-label fade-in">Corporate Governance</p>
+    <h2 class="section-title fade-in">Boardroom Leadership</h2>
+    <p class="journey-intro fade-in" style="margin-bottom: 2rem;">
+        One of the most sought-after corporate directors in America, serving on more than
+        <strong>15 public company</strong> and <strong>6 private company</strong> boards.
+    </p>
+    <div class="boards-grid fade-in">
+        <div class="board-chip">Hewlett Packard</div>
+        <div class="board-chip">DuPont</div>
+        <div class="board-chip">
+            Delphi / Aptiv
+            <span class="role">Board Chair &bull; 7 years</span>
+        </div>
+        <div class="board-chip">
+            Avantor
+            <span class="role">Board Chair &bull; 12 years</span>
+        </div>
+        <div class="board-chip">Arconic / Howmet</div>
+        <div class="board-chip">Tyco</div>
+        <div class="board-chip">Airgas</div>
+        <div class="board-chip">Vanguard Group</div>
+        <div class="board-chip">IRI</div>
+        <div class="board-chip">StrozFriedberg</div>
+    </div>
+</section>
+
+<!-- AWARDS -->
+<div class="awards-section" id="awards">
+    <div class="awards-inner">
+        <p class="section-label fade-in">Recognition</p>
+        <h2 class="section-title fade-in">Honors &amp; Awards</h2>
+        <div class="awards-list fade-in">
+            <div class="award">
+                <div class="award-icon">&#127942;</div>
+                <div>
+                    <div class="award-name">SCI Chemical Industry Medal</div>
+                    <div class="award-desc">74th recipient of this prestigious award from the Society of Chemical Industry &mdash; one of the highest honors in the chemical industry.</div>
+                </div>
+            </div>
+            <div class="award">
+                <div class="award-icon">&#11088;</div>
+                <div>
+                    <div class="award-name">Drexel Business Leader of the Year</div>
+                    <div class="award-desc">53rd recipient (2006). Recognized for exceptional leadership and business acumen.</div>
+                </div>
+            </div>
+            <div class="award">
+                <div class="award-icon">&#127941;</div>
+                <div>
+                    <div class="award-name">CDMA Award for Executive Excellence</div>
+                    <div class="award-desc">Commercial Development and Marketing Association's highest honor for executive leadership (2002).</div>
+                </div>
+            </div>
+            <div class="award">
+                <div class="award-icon">&#128240;</div>
+                <div>
+                    <div class="award-name">Fortune #2 Most Admired Company</div>
+                    <div class="award-desc">Under his leadership, Rohm &amp; Haas earned near-perfect management scores and ranked among America's most admired companies.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PHILANTHROPY -->
+<section id="philanthropy">
+    <p class="section-label fade-in">Giving Back</p>
+    <h2 class="section-title fade-in">The Ujala Foundation</h2>
+    <p class="journey-intro fade-in">
+        <em>Ujala</em> means <strong>"light"</strong> in Hindi. Founded with wife <strong>Kamla</strong>,
+        the Ujala Foundation is dedicated to education and healthcare in both <strong>India and the United States</strong>.
+    </p>
+    <div class="philanthropy-grid fade-in">
+        <div class="phil-card">
+            <div class="phil-name">Johns Hopkins University</div>
+            <div class="phil-desc">Endowed professorship and co-chair of the Board of Advisors for the Gupta-Klinsky India Institute &mdash; the Foundation's largest commitment.</div>
+        </div>
+        <div class="phil-card">
+            <div class="phil-name">Drexel University</div>
+            <div class="phil-desc">Founded the Raj &amp; Kamla Gupta Governance Institute. Established fellowships at the LeBow College of Business.</div>
+        </div>
+        <div class="phil-card">
+            <div class="phil-name">Cornell University</div>
+            <div class="phil-desc">Fellowships at the School of Biomedical Engineering, supporting the next generation of researchers.</div>
+        </div>
+        <div class="phil-card">
+            <div class="phil-name">IIT Bombay</div>
+            <div class="phil-desc">Ongoing support for his alma mater, helping students access the same opportunities that launched his journey.</div>
+        </div>
+        <div class="phil-card">
+            <div class="phil-name">Pratham &amp; AIF</div>
+            <div class="phil-desc">Supporting education access for underprivileged children across India through leading nonprofit organizations.</div>
+        </div>
+        <div class="phil-card">
+            <div class="phil-name">Philadelphia Institutions</div>
+            <div class="phil-desc">Contributions to the Philadelphia Zoo, Art Museum, and Franklin Institute &mdash; enriching the city he calls home.</div>
+        </div>
+    </div>
+</section>
+
+<!-- BOOK -->
+<div class="book-section" id="book">
+    <div class="book-inner">
+        <div class="book-cover">
+            <div class="book-cover-title">Eight Dollars and a Dream</div>
+            <div class="book-cover-subtitle">My American Journey</div>
+            <div class="book-cover-author">Raj Gupta<br>with Syd Havely</div>
+        </div>
+        <div class="book-text">
+            <p class="section-label" style="color: var(--gold-light);">The Book</p>
+            <h3>Eight Dollars and a Dream</h3>
+            <p>
+                Published in 2016, Raj's memoir traces his extraordinary journey from a small town
+                in India to the corner office of a Fortune 500 company. Co-authored with <strong>Syd Havely</strong>,
+                it's a story of ambition, resilience, and the transformative power of the American Dream.
+            </p>
+            <p>
+                The book offers insights into leadership, corporate governance, and the immigrant experience
+                that continues to inspire a new generation of dreamers.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- FAMILY -->
+<section class="family-section" id="family">
+    <p class="section-label fade-in">Family</p>
+    <h2 class="section-title fade-in">What Matters Most</h2>
+    <p class="family-quote fade-in">
+        "Behind every great journey is a family that makes it all worthwhile."
+    </p>
+    <div class="family-details fade-in">
+        <div class="family-detail">
+            <div class="number">58+</div>
+            <div class="label">Years with Kamla</div>
+        </div>
+        <div class="family-detail">
+            <div class="number">2</div>
+            <div class="label">Daughters</div>
+        </div>
+        <div class="family-detail">
+            <div class="number">3</div>
+            <div class="label">Grandsons</div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        <span class="gold">Rajiv L. Gupta</span> &mdash; IIT Bombay &bull; Cornell &bull; Drexel &bull; Rohm &amp; Haas
+    </p>
+    <p style="margin-top: 0.5rem; font-size: 0.75rem;">
+        Made with love by his grandson
+    </p>
+</footer>
+
+<script>
+    // Scroll-triggered fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Smooth nav background
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 100) {
+            nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+        } else {
+            nav.style.boxShadow = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
